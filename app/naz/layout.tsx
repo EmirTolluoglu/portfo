@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Naz",
+  title: "Kapatıldı",
   description: null,
   keywords: null,
   authors: null,
   creator: null,
-  alternates: null, // ana sayfaya canonical vermesin
+  alternates: null,
   openGraph: null,
   twitter: null,
   robots: {
