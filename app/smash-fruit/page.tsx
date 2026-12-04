@@ -2,12 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Apple, ArrowLeft, Menu, Smartphone, X } from "lucide-react";
 
 const IOS_URL = "https://testflight.apple.com/join/DB37FBDa";
 const ANDROID_URL = "https://play.google.com/apps/testing/com.elyxia.cleansmash";
-const REDIRECT_SECONDS = 5;
 
 type Platform = "ios" | "android" | "other";
 
@@ -32,29 +31,8 @@ const navLinks = [
 export default function SmashFruitBeta() {
   // Sunucuda null, tarayıcıda telefon türü
   const platform = useSyncExternalStore<Platform | null>(noopSubscribe, detectPlatform, () => null);
-  const [elapsed, setElapsed] = useState(0);
-  const [cancelled, setCancelled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const autoRedirect = platform === "ios" || platform === "android";
-  const countdown = autoRedirect && !cancelled ? Math.max(0, REDIRECT_SECONDS - elapsed) : null;
-
-  useEffect(() => {
-    if (!autoRedirect || cancelled) return;
-    const target = platform === "ios" ? IOS_URL : ANDROID_URL;
-    let n = 0;
-    const t = setInterval(() => {
-      n += 1;
-      setElapsed(n);
-      if (n >= REDIRECT_SECONDS) {
-        clearInterval(t);
-        window.location.href = target;
-      }
-    }, 1000);
-    return () => clearInterval(t);
-  }, [autoRedirect, cancelled, platform]);
-
-  const cancelRedirect = () => setCancelled(true);
 
   const primary: Platform = platform === "android" ? "android" : "ios";
   const stores = {
@@ -159,27 +137,9 @@ export default function SmashFruitBeta() {
               </span>
             </h1>
             <p className="text-[#8892b0] text-base leading-relaxed mb-8">
-              Yaptığım oyunun beta testine hoş geldin! Topu fırlat, meyveleri parçala, sıralamada yüksel. Telefonuna
-              uygun butona bas, gerisi kolay.
+              Beta teste hoş geldin!
             </p>
           </div>
-
-          {/* Otomatik yönlendirme */}
-          {platform && platform !== "other" && countdown !== null && (
-            <div className="mb-5 rounded-2xl border border-[rgba(0,240,255,0.2)] bg-[rgba(0,240,255,0.06)] p-4 text-center">
-              <p className="text-sm text-[#f0f0f5]">
-                {platform === "ios" ? "iPhone" : "Android"} algılandı.{" "}
-                <span className="text-[#00f0ff] font-semibold">{countdown} sn</span> içinde beta sayfasına
-                yönlendiriliyorsun…
-              </p>
-              <button
-                onClick={cancelRedirect}
-                className="mt-2 text-xs font-medium text-[#8892b0] underline underline-offset-4 hover:text-[#00f0ff]"
-              >
-                Bekle, önce siteye bakayım
-              </button>
-            </div>
-          )}
 
           {/* Butonlar */}
           <div className="space-y-3">
