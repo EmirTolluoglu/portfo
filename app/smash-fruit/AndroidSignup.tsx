@@ -2,9 +2,9 @@
 
 import { Smartphone } from "lucide-react";
 
-// Kapalı testin test kullanıcıları = bu Google Grubu. Grup "herkes katılabilir" ve aramada listelenmez.
+// Kapalı testin test kullanıcıları = bu Google Grubu (sahibi elyxiagames.ea@gmail.com). Herkes katılabilir; üye listesi ve konuşmalar gizli.
 // Gruba katılan, aynı hesapla opt-in sayfasından "Test kullanıcısı ol" der.
-const GROUP_URL = "https://groups.google.com/g/smash-fruit-beta";
+const GROUP_URL = "https://groups.google.com/g/smashfruit-beta";
 const OPTIN_URL = "https://play.google.com/apps/testing/com.elyxia.cleansmash";
 
 const btn =
