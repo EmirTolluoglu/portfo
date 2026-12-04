@@ -191,8 +191,8 @@ export default function SmashFruitBeta() {
                 <Smartphone size={16} className="text-[#00f0ff]" /> Android
               </div>
               <ol className="list-decimal list-inside text-[#8892b0] text-sm space-y-1">
-                <li>Telefondaki Google hesabının e-postasını yaz, &quot;Beta&apos;ya katıl&quot;a bas.</li>
-                <li>&quot;Test kullanıcısı ol&quot; butonuna bas, aynı hesapla onayla.</li>
+                <li>&quot;Beta grubuna katıl&quot;a bas, açılan sayfada &quot;Gruba katıl&quot; de.</li>
+                <li>&quot;Test kullanıcısı ol&quot;a bas, aynı Google hesabıyla onayla.</li>
                 <li>Play Store&apos;dan Smash Fruit&apos;i indir.</li>
               </ol>
             </div>
