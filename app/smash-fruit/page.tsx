@@ -7,7 +7,7 @@ import { Apple, ArrowLeft, Menu, Smartphone, X } from "lucide-react";
 import AndroidSignup from "./AndroidSignup";
 
 const IOS_URL = "https://testflight.apple.com/join/DB37FBDa";
-const ANDROID_URL = "https://play.google.com/apps/testing/com.elyxia.cleansmash";
+const ANDROID_URL = "https://play.google.com/store/apps/details?id=com.elyxia.cleansmash";
 
 type Platform = "ios" | "android" | "other";
 
@@ -193,7 +193,7 @@ export default function SmashFruitBeta() {
               <ol className="list-decimal list-inside text-[#8892b0] text-sm space-y-1">
                 <li>&quot;Beta grubuna katıl&quot;a bas, açılan sayfada &quot;Gruba katıl&quot; de.</li>
                 <li>&quot;Test kullanıcısı ol&quot;a bas, aynı Google hesabıyla onayla.</li>
-                <li>Play Store&apos;dan Smash Fruit&apos;i indir.</li>
+                <li>&quot;Play Store&apos;dan indir&quot;e bas ve Yükle de. Uygulama birkaç dakika içinde görünmezse biraz bekleyip tekrar dene.</li>
               </ol>
             </div>
           </div>

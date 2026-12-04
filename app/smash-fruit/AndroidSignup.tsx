@@ -6,6 +6,7 @@ import { Smartphone } from "lucide-react";
 // Gruba katılan, aynı hesapla opt-in sayfasından "Test kullanıcısı ol" der.
 const GROUP_URL = "https://groups.google.com/g/smashfruit-beta";
 const OPTIN_URL = "https://play.google.com/apps/testing/com.elyxia.cleansmash";
+const STORE_URL = "https://play.google.com/store/apps/details?id=com.elyxia.cleansmash";
 
 const btn =
   "flex items-center gap-3 w-full rounded-xl px-4 py-3 font-semibold active:scale-[0.98] transition-all";
@@ -44,12 +45,13 @@ export default function AndroidSignup({ primary }: { primary: boolean }) {
             <div className={primary ? "text-lg font-semibold" : "text-sm font-medium"}>
               {primary ? "" : "Diğer telefon: "}Android&apos;e indir
             </div>
-            <div className="text-xs text-[#8892b0]">Google Play beta · 2 adım</div>
+            <div className="text-xs text-[#8892b0]">Google Play beta · 3 adım</div>
           </div>
         </div>
         <div className="space-y-3">
           <Step n={1} href={GROUP_URL} label="Beta grubuna katıl" hint={"\"Gruba katıl\"a bas"} primary={primary} />
           <Step n={2} href={OPTIN_URL} label="Test kullanıcısı ol" hint="Aynı Google hesabıyla onayla" primary={false} />
+          <Step n={3} href={STORE_URL} label="Play Store'dan indir" hint="Smash Fruit sayfasında Yükle'ye bas" primary={false} />
         </div>
       </div>
     </div>
