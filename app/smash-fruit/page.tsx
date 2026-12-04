@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { Apple, ArrowLeft, Menu, Smartphone, X } from "lucide-react";
+import AndroidSignup from "./AndroidSignup";
 
 const IOS_URL = "https://testflight.apple.com/join/DB37FBDa";
 const ANDROID_URL = "https://play.google.com/apps/testing/com.elyxia.cleansmash";
@@ -147,6 +148,9 @@ export default function SmashFruitBeta() {
               const s = stores[key];
               const isPrimary = platform !== "other" && platform !== null ? i === 0 : true;
               return (
+                key === "android" ? (
+                  <AndroidSignup key={key} primary={isPrimary} />
+                ) : (
                 <a
                   key={key}
                   href={s.url}
@@ -166,6 +170,7 @@ export default function SmashFruitBeta() {
                     <span className={isPrimary ? "text-xs opacity-70" : "text-xs opacity-60"}>{s.sub}</span>
                   </span>
                 </a>
+                )
               );
             })}
           </div>
@@ -186,9 +191,9 @@ export default function SmashFruitBeta() {
                 <Smartphone size={16} className="text-[#00f0ff]" /> Android
               </div>
               <ol className="list-decimal list-inside text-[#8892b0] text-sm space-y-1">
-                <li>Telefondaki Google hesabınla linke gir.</li>
-                <li>&quot;Test kullanıcısı ol&quot;a bas, sonra Play Store&apos;dan indir.</li>
-                <li>Sayfa açılmazsa bana Gmail adresini gönder, listeye ekleyeyim.</li>
+                <li>Telefondaki Google hesabının e-postasını yaz, &quot;Beta&apos;ya katıl&quot;a bas.</li>
+                <li>&quot;Test kullanıcısı ol&quot; butonuna bas, aynı hesapla onayla.</li>
+                <li>Play Store&apos;dan Smash Fruit&apos;i indir.</li>
               </ol>
             </div>
           </div>
